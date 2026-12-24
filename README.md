@@ -1,41 +1,27 @@
-# # Uber Surge Multiplier Prediction
+# Uber Surge Multiplier Prediction
 
 Machine Learning course project, Helwan National University (Fall 2026/2027).
 
-We predict the surge multiplier of a ride from the trip, time and weather (regression).
-
 ## Data
-Boston Uber & Lyft rides (693,071 rows) and weather (6,276 rows), Nov - Dec 2018.
-`cab_rides.csv` is too big for this repo: put it in `data/raw/` next to `weather.csv`.
-Copy used: https://github.com/yunanwu96/Uber-Lyft-Cab-Prices-Prediction-Model
+Boston Uber & Lyft rides and weather (Nov - Dec 2018). `cab_rides.csv` is too big for GitHub; the notebooks download it from
+https://github.com/yunanwu96/Uber-Lyft-Cab-Prices-Prediction-Model
 
-Uber surge is always 1.0 in this data, so the models are trained on Lyft rides (307,387 after removing duplicates).
+## Files
+| Member | Notebook |
+|---|---|
+| 1 | member1_data_inspection.ipynb |
+| 2 | member2_preprocessing.ipynb |
+| 3 | member3_eda_features.ipynb |
+| 4 | member4_regression_models.ipynb |
+| 5 | member5_tuning_xgboost.ipynb |
+| 6 | member6_gui.ipynb, app.py |
 
-## Run
+## Run the app
+Run the Member 5 notebook first (it creates `member5_outputs/`), then:
 ```
 pip install -r requirements.txt
-jupyter notebook          # run notebooks/ 01 to 05 in order
 streamlit run app.py
 ```
 
-## Results (test set)
-| Model (tuned) | MSE | RMSE | R² |
-|---|---|---|---|
-| Random Forest (final) | 0.01871 | 0.1368 | 0.038 |
-| XGBoost | 0.01873 | 0.1369 | 0.037 |
-| Lasso | 0.01890 | 0.1375 | 0.029 |
-
-The final model was chosen by cross-validation on the training data.
-
-R² is low: about 93% of rides have no surge and the data has nothing about drivers or demand at the moment of the request.
-
-## Team
-| Member | ID | Part |
-|---|---|---|
-|  |  | Data understanding |
-|  |  | Preprocessing |
-|  |  | EDA and features |
-|  |  | Regression models |
-|  |  | Tuning and XGBoost |
-|  |  | GUI and integration |
-Machine-learning-uber-surge-project
+## Result
+Best model: Random Forest (test RMSE 0.1365, R² 0.042) on Lyft rides.
